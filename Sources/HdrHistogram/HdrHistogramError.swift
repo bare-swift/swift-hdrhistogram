@@ -2,6 +2,9 @@
 // Copyright (c) 2026 The bare-swift Project Authors.
 
 /// Errors thrown by ``HdrHistogram`` initializers and methods.
+///
+/// This enum is not frozen: a later minor release may add cases. Include a
+/// `default:` case when you `switch` over it.
 public enum HdrHistogramError: Error, Equatable, Sendable {
     /// `lowestDiscernibleValue` is < 1.
     case invalidLowestDiscernibleValue
