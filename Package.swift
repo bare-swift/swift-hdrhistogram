@@ -14,7 +14,15 @@ let package = Package(
         .package(url: "https://github.com/swiftlang/swift-docc-plugin.git", from: "1.4.0")
     ],
     targets: [
-        .target(name: "HdrHistogram"),
+        .target(
+            name: "HdrHistogram",
+            linkerSettings: [
+                // Double.rounded() and squareRoot() lower to libm. Without
+                // Foundation nothing else links libm on Linux, so an executable
+                // that uses HdrHistogram fails to link (RFC-0058).
+                .linkedLibrary("m", .when(platforms: [.linux, .android]))
+            ]
+        ),
         .testTarget(
             name: "HdrHistogramTests",
             dependencies: ["HdrHistogram"],
