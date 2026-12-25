@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Executables that use the package now link on Linux: the target links `libm`, which `Double.rounded()` and `squareRoot()` needs and nothing else provides without Foundation. Found by the ecosystem link check ([RFC-0058](https://github.com/bare-swift/bare-swift/blob/main/rfcs/0058-ci-integrity.md)).
+
 ## [1.0.0] - 2026-12-19
 
 First stable release under the bare-swift stability policy (docs/stability.md). The public API is unchanged from 0.1.0.
